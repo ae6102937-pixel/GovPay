@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ExternalLink, ShieldCheck, AlertTriangle } from 'lucide-react';
 import { CHECKED_ON, CPC8, POLICY_LINKS, PUBLISHER } from '@/lib/facts';
+import { ADSTERRA_CONFIG } from '@/lib/adsterra';
 
 export default function Footer() {
   return (

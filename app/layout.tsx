@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import AdsterraScripts from '@/components/AdsterraScripts';
+import AdsterraNativeBanner from '@/components/AdsterraNativeBanner';
+import AdsterraSmartlinkCard from '@/components/AdsterraSmartlinkCard';
 import { PUBLISHER } from '@/lib/facts';
 
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;

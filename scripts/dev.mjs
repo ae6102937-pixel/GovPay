@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process';
+import { spawn, execSync } from 'node:child_process';
 import path from 'node:path';
 import fs from 'node:fs';
 
@@ -63,6 +63,16 @@ if (port === '8080') {
 }
 
 cleanArgs.push('-p', String(port), '-H', String(hostname));
+
+// Ensure dependencies are installed if container restarted with an empty or incomplete node_modules
+if (!fs.existsSync(path.resolve('node_modules/next/dist/bin/next'))) {
+  console.log('Next.js is not installed in node_modules. Running npm install...');
+  try {
+    execSync('npm install', { stdio: 'inherit' });
+  } catch (err) {
+    console.error('Failed to run npm install:', err);
+  }
+}
 
 let nextBin = path.resolve('node_modules/next/dist/bin/next');
 if (!fs.existsSync(nextBin)) {
